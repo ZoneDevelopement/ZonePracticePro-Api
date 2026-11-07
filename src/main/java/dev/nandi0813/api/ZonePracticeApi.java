@@ -26,9 +26,9 @@ public abstract class ZonePracticeApi
 
     /**
      * Incremented on every additive API release. 2.4.0 = 3, 2.5.0 = 4, 2.6.0 = 5, 2.7.0 = 6, 2.8.0 = 7,
-     * 2.9.0 = 8, 2.10.0 = 9, 2.11.0 = 10.
+     * 2.9.0 = 8, 2.10.0 = 9, 2.11.0 = 10, 2.12.0 = 11.
      */
-    public static final int API_VERSION = 10;
+    public static final int API_VERSION = 11;
 
     /**
      * Use {@link #getInstance()}. Kept for binary compatibility; set by the core plugin only.
@@ -380,6 +380,21 @@ public abstract class ZonePracticeApi
      * @since 2.7.0
      */
     public abstract boolean queuePlayer(Player player, String ladder, boolean ranked, boolean keepInventoryOpen);
+
+    /**
+     * Starts a 1v1 match between two online players, without a queue or a duel request. Main thread only.
+     * @param player1 The first player
+     * @param player2 The second player
+     * @param ladder The ladder name
+     * @param ranked true for a ranked match, which changes Elo like a ranked queue match; false for unranked
+     * @param rounds Rounds to win, 0 or less uses the ladder's own value
+     * @param arena Arena name, or null for a random free arena of the ladder
+     * @return The started match; null if a player is the same as the other, has no loaded profile, is not in the
+     *         lobby, or is in staff mode or a party; if the ladder is unknown, disabled, frozen or unranked-only for
+     *         a ranked match; or if the arena is unknown, not assigned to the ladder or has no free copy
+     * @since 2.12.0
+     */
+    public abstract Match startMatch(Player player1, Player player2, String ladder, boolean ranked, int rounds, String arena);
 
     /**
      * Remove a ladder from the player's queue. The queue ends when it was the last ladder.
