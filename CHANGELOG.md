@@ -3,6 +3,11 @@
 All notable changes to the ZonePracticePro API.
 
 
+## 2.12.0 - 2026-11-07
+
+### ✨ New Features
+- **api:** Add startMatch for two online players ([`befc066`](https://github.com/ZoneDevelopement/ZonePracticePro-Api/commit/befc0666c6f2f08b24193fd3d9db2c37c7d97ce8))
+
 ## 2.11.0 - 2026-10-27
 
 ### ✨ New Features
