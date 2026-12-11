@@ -26,9 +26,9 @@ public abstract class ZonePracticeApi
 
     /**
      * Incremented on every additive API release. 2.4.0 = 3, 2.5.0 = 4, 2.6.0 = 5, 2.7.0 = 6, 2.8.0 = 7,
-     * 2.9.0 = 8, 2.10.0 = 9, 2.11.0 = 10, 2.12.0 = 11.
+     * 2.9.0 = 8, 2.10.0 = 9, 2.11.0 = 10, 2.12.0 = 11, 2.13.0 = 12.
      */
-    public static final int API_VERSION = 11;
+    public static final int API_VERSION = 12;
 
     /**
      * Use {@link #getInstance()}. Kept for binary compatibility; set by the core plugin only.
@@ -413,7 +413,7 @@ public abstract class ZonePracticeApi
      *         lobby, or is in staff mode or a party; if the ladder is unknown, disabled, frozen or unranked-only for
      *         a ranked match, or if ranked is true while recorded is false; or if the arena is unknown, not assigned
      *         to the ladder or has no free copy
-     * @since 2.12.0
+     * @since 2.13.0
      */
     public abstract Match startMatch(
             Player player1, Player player2, String ladder, boolean ranked, boolean recorded, int rounds, String arena);

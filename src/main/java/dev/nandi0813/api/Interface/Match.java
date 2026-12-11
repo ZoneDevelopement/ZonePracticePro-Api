@@ -70,10 +70,10 @@ public interface Match extends Spectatable {
     /**
      * True when the match was started with recorded = false: nothing about it is saved.
      * @return true if the match is unrecorded
-     * @since 2.12.0
+     * @since 2.13.0
      */
     default boolean isUnrecorded() {
-        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.12.0+");
+        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.13.0+");
     }
 
     /**
