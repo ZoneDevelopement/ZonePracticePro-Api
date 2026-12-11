@@ -81,109 +81,118 @@
 <span class="source-line-no">068</span><span id="line-68">    }</span>
 <span class="source-line-no">069</span><span id="line-69"></span>
 <span class="source-line-no">070</span><span id="line-70">    /**</span>
-<span class="source-line-no">071</span><span id="line-71">     * Get the type of the match.</span>
-<span class="source-line-no">072</span><span id="line-72">     * @return The match type, never null; {@link MatchType#UNKNOWN} for types added by a newer core version</span>
-<span class="source-line-no">073</span><span id="line-73">     * @since 2.4.0</span>
+<span class="source-line-no">071</span><span id="line-71">     * True when the match was started with recorded = false: nothing about it is saved.</span>
+<span class="source-line-no">072</span><span id="line-72">     * @return true if the match is unrecorded</span>
+<span class="source-line-no">073</span><span id="line-73">     * @since 2.13.0</span>
 <span class="source-line-no">074</span><span id="line-74">     */</span>
-<span class="source-line-no">075</span><span id="line-75">    default MatchType getMatchType() {</span>
-<span class="source-line-no">076</span><span id="line-76">        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.4.0+");</span>
+<span class="source-line-no">075</span><span id="line-75">    default boolean isUnrecorded() {</span>
+<span class="source-line-no">076</span><span id="line-76">        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.13.0+");</span>
 <span class="source-line-no">077</span><span id="line-77">    }</span>
 <span class="source-line-no">078</span><span id="line-78"></span>
 <span class="source-line-no">079</span><span id="line-79">    /**</span>
-<span class="source-line-no">080</span><span id="line-80">     * Get how long the match has been running.</span>
-<span class="source-line-no">081</span><span id="line-81">     * @return The duration in seconds</span>
+<span class="source-line-no">080</span><span id="line-80">     * Get the type of the match.</span>
+<span class="source-line-no">081</span><span id="line-81">     * @return The match type, never null; {@link MatchType#UNKNOWN} for types added by a newer core version</span>
 <span class="source-line-no">082</span><span id="line-82">     * @since 2.4.0</span>
 <span class="source-line-no">083</span><span id="line-83">     */</span>
-<span class="source-line-no">084</span><span id="line-84">    default int getDurationSeconds() {</span>
+<span class="source-line-no">084</span><span id="line-84">    default MatchType getMatchType() {</span>
 <span class="source-line-no">085</span><span id="line-85">        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.4.0+");</span>
 <span class="source-line-no">086</span><span id="line-86">    }</span>
 <span class="source-line-no">087</span><span id="line-87"></span>
 <span class="source-line-no">088</span><span id="line-88">    /**</span>
-<span class="source-line-no">089</span><span id="line-89">     * Get the current round number.</span>
-<span class="source-line-no">090</span><span id="line-90">     * @return The current round number, 1-based</span>
+<span class="source-line-no">089</span><span id="line-89">     * Get how long the match has been running.</span>
+<span class="source-line-no">090</span><span id="line-90">     * @return The duration in seconds</span>
 <span class="source-line-no">091</span><span id="line-91">     * @since 2.4.0</span>
 <span class="source-line-no">092</span><span id="line-92">     */</span>
-<span class="source-line-no">093</span><span id="line-93">    default int getCurrentRoundNumber() {</span>
+<span class="source-line-no">093</span><span id="line-93">    default int getDurationSeconds() {</span>
 <span class="source-line-no">094</span><span id="line-94">        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.4.0+");</span>
 <span class="source-line-no">095</span><span id="line-95">    }</span>
 <span class="source-line-no">096</span><span id="line-96"></span>
 <span class="source-line-no">097</span><span id="line-97">    /**</span>
-<span class="source-line-no">098</span><span id="line-98">     * Get the inventory snapshots of every player in every finished round. Main thread only.</span>
-<span class="source-line-no">099</span><span id="line-99">     * Snapshots of a round are available from MatchRoundEndEvent of that round, and all of them from MatchEndEvent.</span>
-<span class="source-line-no">100</span><span id="line-100">     * @return An unmodifiable list sorted by round number, never null. Players offline at round end are missing.</span>
-<span class="source-line-no">101</span><span id="line-101">     * @since 2.6.0</span>
-<span class="source-line-no">102</span><span id="line-102">     */</span>
-<span class="source-line-no">103</span><span id="line-103">    default List&lt;RoundInventory&gt; getRoundInventories() {</span>
-<span class="source-line-no">104</span><span id="line-104">        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.6.0+");</span>
-<span class="source-line-no">105</span><span id="line-105">    }</span>
-<span class="source-line-no">106</span><span id="line-106"></span>
-<span class="source-line-no">107</span><span id="line-107">    /**</span>
-<span class="source-line-no">108</span><span id="line-108">     * Get the inventory snapshots of one player in every finished round. Main thread only.</span>
-<span class="source-line-no">109</span><span id="line-109">     * @param player The player's unique id</span>
-<span class="source-line-no">110</span><span id="line-110">     * @return An unmodifiable list sorted by round number, never null</span>
-<span class="source-line-no">111</span><span id="line-111">     * @since 2.6.0</span>
-<span class="source-line-no">112</span><span id="line-112">     */</span>
-<span class="source-line-no">113</span><span id="line-113">    default List&lt;RoundInventory&gt; getRoundInventories(UUID player) {</span>
-<span class="source-line-no">114</span><span id="line-114">        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.6.0+");</span>
-<span class="source-line-no">115</span><span id="line-115">    }</span>
-<span class="source-line-no">116</span><span id="line-116"></span>
-<span class="source-line-no">117</span><span id="line-117">    /**</span>
-<span class="source-line-no">118</span><span id="line-118">     * Get the inventory snapshot of one player in one round. Main thread only.</span>
-<span class="source-line-no">119</span><span id="line-119">     * @param player The player's unique id</span>
-<span class="source-line-no">120</span><span id="line-120">     * @param round The round number, 1-based</span>
-<span class="source-line-no">121</span><span id="line-121">     * @return The snapshot, or null if none was saved for that player and round</span>
-<span class="source-line-no">122</span><span id="line-122">     * @since 2.6.0</span>
-<span class="source-line-no">123</span><span id="line-123">     */</span>
-<span class="source-line-no">124</span><span id="line-124">    default RoundInventory getRoundInventory(UUID player, int round) {</span>
-<span class="source-line-no">125</span><span id="line-125">        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.6.0+");</span>
-<span class="source-line-no">126</span><span id="line-126">    }</span>
-<span class="source-line-no">127</span><span id="line-127"></span>
-<span class="source-line-no">128</span><span id="line-128">    /**</span>
-<span class="source-line-no">129</span><span id="line-129">     * Get the name of the arena the match was asked for. For a match in an arena copy this is the original arena.</span>
-<span class="source-line-no">130</span><span id="line-130">     * @return The original arena name, never null</span>
-<span class="source-line-no">131</span><span id="line-131">     * @since 2.11.0</span>
+<span class="source-line-no">098</span><span id="line-98">     * Get the current round number.</span>
+<span class="source-line-no">099</span><span id="line-99">     * @return The current round number, 1-based</span>
+<span class="source-line-no">100</span><span id="line-100">     * @since 2.4.0</span>
+<span class="source-line-no">101</span><span id="line-101">     */</span>
+<span class="source-line-no">102</span><span id="line-102">    default int getCurrentRoundNumber() {</span>
+<span class="source-line-no">103</span><span id="line-103">        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.4.0+");</span>
+<span class="source-line-no">104</span><span id="line-104">    }</span>
+<span class="source-line-no">105</span><span id="line-105"></span>
+<span class="source-line-no">106</span><span id="line-106">    /**</span>
+<span class="source-line-no">107</span><span id="line-107">     * Get the inventory snapshots of every player in every finished round. Main thread only.</span>
+<span class="source-line-no">108</span><span id="line-108">     * Snapshots of a round are available from MatchRoundEndEvent of that round, and all of them from MatchEndEvent.</span>
+<span class="source-line-no">109</span><span id="line-109">     * @return An unmodifiable list sorted by round number, never null. Players offline at round end are missing.</span>
+<span class="source-line-no">110</span><span id="line-110">     * @since 2.6.0</span>
+<span class="source-line-no">111</span><span id="line-111">     */</span>
+<span class="source-line-no">112</span><span id="line-112">    default List&lt;RoundInventory&gt; getRoundInventories() {</span>
+<span class="source-line-no">113</span><span id="line-113">        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.6.0+");</span>
+<span class="source-line-no">114</span><span id="line-114">    }</span>
+<span class="source-line-no">115</span><span id="line-115"></span>
+<span class="source-line-no">116</span><span id="line-116">    /**</span>
+<span class="source-line-no">117</span><span id="line-117">     * Get the inventory snapshots of one player in every finished round. Main thread only.</span>
+<span class="source-line-no">118</span><span id="line-118">     * @param player The player's unique id</span>
+<span class="source-line-no">119</span><span id="line-119">     * @return An unmodifiable list sorted by round number, never null</span>
+<span class="source-line-no">120</span><span id="line-120">     * @since 2.6.0</span>
+<span class="source-line-no">121</span><span id="line-121">     */</span>
+<span class="source-line-no">122</span><span id="line-122">    default List&lt;RoundInventory&gt; getRoundInventories(UUID player) {</span>
+<span class="source-line-no">123</span><span id="line-123">        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.6.0+");</span>
+<span class="source-line-no">124</span><span id="line-124">    }</span>
+<span class="source-line-no">125</span><span id="line-125"></span>
+<span class="source-line-no">126</span><span id="line-126">    /**</span>
+<span class="source-line-no">127</span><span id="line-127">     * Get the inventory snapshot of one player in one round. Main thread only.</span>
+<span class="source-line-no">128</span><span id="line-128">     * @param player The player's unique id</span>
+<span class="source-line-no">129</span><span id="line-129">     * @param round The round number, 1-based</span>
+<span class="source-line-no">130</span><span id="line-130">     * @return The snapshot, or null if none was saved for that player and round</span>
+<span class="source-line-no">131</span><span id="line-131">     * @since 2.6.0</span>
 <span class="source-line-no">132</span><span id="line-132">     */</span>
-<span class="source-line-no">133</span><span id="line-133">    default String getOriginalArenaName() {</span>
-<span class="source-line-no">134</span><span id="line-134">        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.11.0+");</span>
+<span class="source-line-no">133</span><span id="line-133">    default RoundInventory getRoundInventory(UUID player, int round) {</span>
+<span class="source-line-no">134</span><span id="line-134">        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.6.0+");</span>
 <span class="source-line-no">135</span><span id="line-135">    }</span>
 <span class="source-line-no">136</span><span id="line-136"></span>
 <span class="source-line-no">137</span><span id="line-137">    /**</span>
-<span class="source-line-no">138</span><span id="line-138">     * Get the world of the arena the match is played in.</span>
-<span class="source-line-no">139</span><span id="line-139">     * @return The arena world, never null</span>
+<span class="source-line-no">138</span><span id="line-138">     * Get the name of the arena the match was asked for. For a match in an arena copy this is the original arena.</span>
+<span class="source-line-no">139</span><span id="line-139">     * @return The original arena name, never null</span>
 <span class="source-line-no">140</span><span id="line-140">     * @since 2.11.0</span>
 <span class="source-line-no">141</span><span id="line-141">     */</span>
-<span class="source-line-no">142</span><span id="line-142">    default World getArenaWorld() {</span>
+<span class="source-line-no">142</span><span id="line-142">    default String getOriginalArenaName() {</span>
 <span class="source-line-no">143</span><span id="line-143">        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.11.0+");</span>
 <span class="source-line-no">144</span><span id="line-144">    }</span>
 <span class="source-line-no">145</span><span id="line-145"></span>
 <span class="source-line-no">146</span><span id="line-146">    /**</span>
-<span class="source-line-no">147</span><span id="line-147">     * Get the box covering every block of the arena the match is played in. The upper corner is exclusive.</span>
-<span class="source-line-no">148</span><span id="line-148">     * @return The arena bounds, never null</span>
+<span class="source-line-no">147</span><span id="line-147">     * Get the world of the arena the match is played in.</span>
+<span class="source-line-no">148</span><span id="line-148">     * @return The arena world, never null</span>
 <span class="source-line-no">149</span><span id="line-149">     * @since 2.11.0</span>
 <span class="source-line-no">150</span><span id="line-150">     */</span>
-<span class="source-line-no">151</span><span id="line-151">    default BoundingBox getArenaBounds() {</span>
+<span class="source-line-no">151</span><span id="line-151">    default World getArenaWorld() {</span>
 <span class="source-line-no">152</span><span id="line-152">        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.11.0+");</span>
 <span class="source-line-no">153</span><span id="line-153">    }</span>
 <span class="source-line-no">154</span><span id="line-154"></span>
 <span class="source-line-no">155</span><span id="line-155">    /**</span>
-<span class="source-line-no">156</span><span id="line-156">     * Check whether the match is played in a build arena or an arena copy. Such arenas host one match at a time.</span>
-<span class="source-line-no">157</span><span id="line-157">     * @return true for a build arena or an arena copy</span>
+<span class="source-line-no">156</span><span id="line-156">     * Get the box covering every block of the arena the match is played in. The upper corner is exclusive.</span>
+<span class="source-line-no">157</span><span id="line-157">     * @return The arena bounds, never null</span>
 <span class="source-line-no">158</span><span id="line-158">     * @since 2.11.0</span>
 <span class="source-line-no">159</span><span id="line-159">     */</span>
-<span class="source-line-no">160</span><span id="line-160">    default boolean isBuildArena() {</span>
+<span class="source-line-no">160</span><span id="line-160">    default BoundingBox getArenaBounds() {</span>
 <span class="source-line-no">161</span><span id="line-161">        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.11.0+");</span>
 <span class="source-line-no">162</span><span id="line-162">    }</span>
 <span class="source-line-no">163</span><span id="line-163"></span>
 <span class="source-line-no">164</span><span id="line-164">    /**</span>
-<span class="source-line-no">165</span><span id="line-165">     * Get the bot bodies taking part in the match. Empty for matches without bots.</span>
-<span class="source-line-no">166</span><span id="line-166">     * @return The bot bodies of the match, never null</span>
+<span class="source-line-no">165</span><span id="line-165">     * Check whether the match is played in a build arena or an arena copy. Such arenas host one match at a time.</span>
+<span class="source-line-no">166</span><span id="line-166">     * @return true for a build arena or an arena copy</span>
 <span class="source-line-no">167</span><span id="line-167">     * @since 2.11.0</span>
 <span class="source-line-no">168</span><span id="line-168">     */</span>
-<span class="source-line-no">169</span><span id="line-169">    default List&lt;Player&gt; getBotBodies() {</span>
+<span class="source-line-no">169</span><span id="line-169">    default boolean isBuildArena() {</span>
 <span class="source-line-no">170</span><span id="line-170">        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.11.0+");</span>
 <span class="source-line-no">171</span><span id="line-171">    }</span>
 <span class="source-line-no">172</span><span id="line-172"></span>
-<span class="source-line-no">173</span><span id="line-173">}</span>
+<span class="source-line-no">173</span><span id="line-173">    /**</span>
+<span class="source-line-no">174</span><span id="line-174">     * Get the bot bodies taking part in the match. Empty for matches without bots.</span>
+<span class="source-line-no">175</span><span id="line-175">     * @return The bot bodies of the match, never null</span>
+<span class="source-line-no">176</span><span id="line-176">     * @since 2.11.0</span>
+<span class="source-line-no">177</span><span id="line-177">     */</span>
+<span class="source-line-no">178</span><span id="line-178">    default List&lt;Player&gt; getBotBodies() {</span>
+<span class="source-line-no">179</span><span id="line-179">        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.11.0+");</span>
+<span class="source-line-no">180</span><span id="line-180">    }</span>
+<span class="source-line-no">181</span><span id="line-181"></span>
+<span class="source-line-no">182</span><span id="line-182">}</span>
 
 
 
