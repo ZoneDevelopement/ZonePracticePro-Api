@@ -86,7 +86,7 @@ Use `ZonePracticeApi.getInstance()` to call the API, for example `ZonePracticeAp
 For maintainers:
 
 1. Write commits with Conventional Commits (`feat:`, `fix:`, `docs:`, ...). They become the changelog.
-2. Bump `version` in `build.gradle.kts`, and `ZonePracticeApi.API_VERSION` for additive changes. Push to `master`.
+2. Bump `version` in `build.gradle.kts`, and `ZonePracticeApi.API_VERSION` for additive changes. Push to `main`.
 3. The Release workflow tags the version, publishes the GitHub release "ZonePracticePro API x.y.z" with the notes and jars, updates `CHANGELOG.md`, verifies the JitPack build and publishes the javadoc.
 
 To run the release again, open Actions, choose Release and click Run workflow.
