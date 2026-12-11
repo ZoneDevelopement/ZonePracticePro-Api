@@ -68,6 +68,15 @@ public interface Match extends Spectatable {
     }
 
     /**
+     * True when the match was started with recorded = false: nothing about it is saved.
+     * @return true if the match is unrecorded
+     * @since 2.12.0
+     */
+    default boolean isUnrecorded() {
+        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.12.0+");
+    }
+
+    /**
      * Get the type of the match.
      * @return The match type, never null; {@link MatchType#UNKNOWN} for types added by a newer core version
      * @since 2.4.0

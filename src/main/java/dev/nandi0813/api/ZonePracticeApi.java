@@ -394,7 +394,29 @@ public abstract class ZonePracticeApi
      *         a ranked match; or if the arena is unknown, not assigned to the ladder or has no free copy
      * @since 2.12.0
      */
-    public abstract Match startMatch(Player player1, Player player2, String ladder, boolean ranked, int rounds, String arena);
+    public Match startMatch(Player player1, Player player2, String ladder, boolean ranked, int rounds, String arena) {
+        return startMatch(player1, player2, ladder, ranked, true, rounds, arena);
+    }
+
+    /**
+     * Starts a 1v1 match between two online players, without a queue or a duel request. Main thread only.
+     * @param player1 The first player
+     * @param player2 The second player
+     * @param ladder The ladder name
+     * @param ranked true for a ranked match, which changes Elo like a ranked queue match; false for unranked
+     * @param recorded false for an unrecorded match: statistics, Elo, divisions, leaderboards, match history,
+     *                 rivalries and reward commands are skipped, and replay addons should not record it.
+     *                 Ranked must be false when recorded is false
+     * @param rounds Rounds to win, 0 or less uses the ladder's own value
+     * @param arena Arena name, or null for a random free arena of the ladder
+     * @return The started match; null if a player is the same as the other, has no loaded profile, is not in the
+     *         lobby, or is in staff mode or a party; if the ladder is unknown, disabled, frozen or unranked-only for
+     *         a ranked match, or if ranked is true while recorded is false; or if the arena is unknown, not assigned
+     *         to the ladder or has no free copy
+     * @since 2.12.0
+     */
+    public abstract Match startMatch(
+            Player player1, Player player2, String ladder, boolean ranked, boolean recorded, int rounds, String arena);
 
     /**
      * Remove a ladder from the player's queue. The queue ends when it was the last ladder.
