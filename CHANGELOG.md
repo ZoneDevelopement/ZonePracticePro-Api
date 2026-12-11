@@ -3,6 +3,17 @@
 All notable changes to the ZonePracticePro API.
 
 
+## 2.13.0 - 2026-12-11
+
+### ✨ New Features
+- **api:** Start unrecorded matches ([`7fe9b2a`](https://github.com/ZoneDevelopement/ZonePracticePro-Api/commit/7fe9b2a4b3626933c8fc8d023f638e218a8d0422))
+
+### 🔧 Build
+- **gradle:** Update wrapper to 9.9.4 ([`d48d9e8`](https://github.com/ZoneDevelopement/ZonePracticePro-Api/commit/d48d9e8052e51038a6cdb40e9911e1c59c001b72))
+
+### 🧩 Other Changes
+- **release:** Bump version to 2.13.0 ([`6dddf86`](https://github.com/ZoneDevelopement/ZonePracticePro-Api/commit/6dddf863ae5f88322d5aedb3bfef3c80e95e5795))
+
 ## 2.12.0 - 2026-11-07
 
 ### ✨ New Features
