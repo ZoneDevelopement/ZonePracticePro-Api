@@ -3,6 +3,15 @@
 All notable changes to the ZonePracticePro API.
 
 
+## 2.14.0 - 2026-12-23
+
+### 🔧 Build
+- Rename the default branch from master to main ([`29b96b3`](https://github.com/ZoneDevelopement/ZonePracticePro-Api/commit/29b96b340862ee4f9d8707355e060fab435bed4c))
+
+### 🧩 Other Changes
+- **api:** Remove unrecorded startMatch parameter and Match#isUnrecorded ([`eb955fb`](https://github.com/ZoneDevelopement/ZonePracticePro-Api/commit/eb955fb7cc7ba422d36e19934235a78426d32396))
+- **release:** Bump version to 2.14.0 ([`ceb7a8f`](https://github.com/ZoneDevelopement/ZonePracticePro-Api/commit/ceb7a8f6094ac45e935880ecea9b7e0a02680b40))
+
 ## 2.13.0 - 2026-12-11
 
 ### ✨ New Features
