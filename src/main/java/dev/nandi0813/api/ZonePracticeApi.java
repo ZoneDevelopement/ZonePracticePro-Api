@@ -125,6 +125,14 @@ public abstract class ZonePracticeApi
     public abstract int getExperience(Player player);
 
     /**
+     * Give experience to a player and update their division, with the usual new division message. Main thread only.
+     * @param player The player
+     * @param amount The experience to add; 0 or less does nothing
+     * @since 2.16.0
+     */
+    public abstract void addExperience(Player player, int amount);
+
+    /**
      * Get the player's wins for a specific weight class. Main thread only.
      * @param player The player
      * @param ladder The ladder
