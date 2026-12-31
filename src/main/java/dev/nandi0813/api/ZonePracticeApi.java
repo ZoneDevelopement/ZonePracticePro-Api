@@ -27,9 +27,9 @@ public abstract class ZonePracticeApi
 
     /**
      * Incremented on every additive API release. 2.4.0 = 3, 2.5.0 = 4, 2.6.0 = 5, 2.7.0 = 6, 2.8.0 = 7,
-     * 2.9.0 = 8, 2.10.0 = 9, 2.11.0 = 10, 2.12.0 = 11, 2.15.0 = 12.
+     * 2.9.0 = 8, 2.10.0 = 9, 2.11.0 = 10, 2.12.0 = 11, 2.15.0 = 12, 2.16.0 = 13.
      */
-    public static final int API_VERSION = 12;
+    public static final int API_VERSION = 13;
 
     /**
      * Use {@link #getInstance()}. Kept for binary compatibility; set by the core plugin only.
