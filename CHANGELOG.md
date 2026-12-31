@@ -3,6 +3,11 @@
 All notable changes to the ZonePracticePro API.
 
 
+## 2.15.0 - 2026-12-31
+
+### ✨ New Features
+- **api:** Turn statistics and replays off per match ([`1a38585`](https://github.com/ZoneDevelopement/ZonePracticePro-Api/commit/1a38585b25852b15ce4b300136a1918fae567d37))
+
 ## 2.14.0 - 2026-12-23
 
 ### 🔧 Build
