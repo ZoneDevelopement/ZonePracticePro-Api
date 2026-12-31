@@ -3,6 +3,17 @@
 All notable changes to the ZonePracticePro API.
 
 
+## 2.16.0 - 2026-12-31
+
+### ✨ New Features
+- **api:** Give players experience ([`88bf8e4`](https://github.com/ZoneDevelopement/ZonePracticePro-Api/commit/88bf8e42d8aa2807586a56e79b39e0b182de66f4))
+- **api:** Let addons change the elo a ranked winner gains ([`b9cce02`](https://github.com/ZoneDevelopement/ZonePracticePro-Api/commit/b9cce02f8655c1c36f43a5d302f5146d8744a278))
+- **api:** Expose match winners and queue matches ([`02bb14b`](https://github.com/ZoneDevelopement/ZonePracticePro-Api/commit/02bb14bf98f6ab81f2934f3d1446e9a689f272bd))
+- **api:** Let addons add buttons to the queue menus ([`ce2ddb0`](https://github.com/ZoneDevelopement/ZonePracticePro-Api/commit/ce2ddb0692ff5dd111f9d4a589ecccc518cd3a8f))
+
+### 🧩 Other Changes
+- **release:** Bump version to 2.16.0 ([`5c08fb0`](https://github.com/ZoneDevelopement/ZonePracticePro-Api/commit/5c08fb079d3161abe1b12ac1e3f3917c25c89272))
+
 ## 2.15.0 - 2026-12-31
 
 ### ✨ New Features
