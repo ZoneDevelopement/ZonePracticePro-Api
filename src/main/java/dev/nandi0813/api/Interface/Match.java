@@ -114,6 +114,26 @@ public interface Match extends Spectatable {
     }
 
     /**
+     * Get the players who won the match. Known from the moment the match is decided: in {@link
+     * dev.nandi0813.api.Event.EloGainEvent} and MatchEndEvent, but not yet in the last MatchRoundEndEvent.
+     * @return The winner of a duel or party FFA, or the players of the winning team who are still in the match.
+     *         Empty while the match runs, for a draw and for bot matches (see BotMatchEndEvent)
+     * @since 2.16.0
+     */
+    default List<Player> getWinners() {
+        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.16.0+");
+    }
+
+    /**
+     * Check whether the match was made by the ranked or unranked queue.
+     * @return true for a queue match; false for duel requests, party matches, bot matches and startMatch
+     * @since 2.16.0
+     */
+    default boolean isQueueMatch() {
+        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.16.0+");
+    }
+
+    /**
      * Get the type of the match.
      * @return The match type, never null; {@link MatchType#UNKNOWN} for types added by a newer core version
      * @since 2.4.0
