@@ -14,6 +14,7 @@ import dev.nandi0813.api.Interface.Match;
 import dev.nandi0813.api.Interface.NameDecorationRegistry;
 import dev.nandi0813.api.Interface.Party;
 import dev.nandi0813.api.Interface.Queue;
+import dev.nandi0813.api.Interface.QueueMenuRegistry;
 import dev.nandi0813.api.Utilities.PlayerNametag;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -256,6 +257,13 @@ public abstract class ZonePracticeApi
      * @return The hotbar item registry, never null
      */
     public abstract HotbarItemRegistry getHotbarItemRegistry();
+
+    /**
+     * Get the registry for addon buttons in the ranked and unranked queue menus.
+     * @return The queue menu registry, never null
+     * @since 2.16.0
+     */
+    public abstract QueueMenuRegistry getQueueMenuRegistry();
 
     /**
      * Open the cosmetics hub for the player. Does nothing if the player has no loaded profile.
