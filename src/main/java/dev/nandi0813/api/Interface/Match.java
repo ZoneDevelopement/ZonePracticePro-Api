@@ -68,6 +68,52 @@ public interface Match extends Spectatable {
     }
 
     /**
+     * Check whether ZonePractice Pro saves the result of the match. Addons that keep their own records should
+     * check this too.
+     * @return true if the match counts, the default; always false for bot matches
+     * @since 2.15.0
+     */
+    default boolean isStatsEnabled() {
+        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.15.0+");
+    }
+
+    /**
+     * Choose whether ZonePractice Pro saves the result of the match: wins, losses, kills, deaths, streaks, Elo,
+     * experience, divisions, match history, rivalries and reward commands. Works for every match, not only for
+     * matches started by an addon. Has no effect on bot matches. Main thread only.
+     * <p>
+     * Call it in MatchStartEvent or right after startMatch. Kills and deaths counted before the call stay counted.
+     * Match events still fire, and the match still uses up one of the players' daily matches.
+     * @param statsEnabled false to save nothing
+     * @since 2.15.0
+     */
+    default void setStatsEnabled(boolean statsEnabled) {
+        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.15.0+");
+    }
+
+    /**
+     * Check whether replay addons may record the match.
+     * @return true if the match may be recorded, the default
+     * @since 2.15.0
+     */
+    default boolean isReplayEnabled() {
+        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.15.0+");
+    }
+
+    /**
+     * Choose whether replay addons may record the match. Independent of {@link #setStatsEnabled(boolean)}.
+     * Main thread only.
+     * <p>
+     * Call it in MatchStartEvent or right after startMatch. Replay addons should check
+     * {@link #isReplayEnabled()} when the match starts and again before they save the replay.
+     * @param replayEnabled false to keep the match out of replays
+     * @since 2.15.0
+     */
+    default void setReplayEnabled(boolean replayEnabled) {
+        throw new UnsupportedOperationException("Requires ZonePractice Pro with API 2.15.0+");
+    }
+
+    /**
      * Get the type of the match.
      * @return The match type, never null; {@link MatchType#UNKNOWN} for types added by a newer core version
      * @since 2.4.0

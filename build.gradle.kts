@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "dev.nandi0813"
-version = "2.14.0"
+version = "2.15.0"
 description = "ZonePracticePro Api"
 
 repositories {
